@@ -1,0 +1,16 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+.env
+.env.*
+!.env.example
+client/dist
+client/node_modules
+server/node_modules
+server/uploads
+coverage
+test-results
+playwright-report
+playwright/.cache

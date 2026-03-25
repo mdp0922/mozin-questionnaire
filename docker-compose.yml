@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mozin-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: mozin_questionnaire
+      MYSQL_USER: mozin
+      MYSQL_PASSWORD: mozin123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  server:
+    build: ./server
+    container_name: mozin-server
+    restart: always
+    ports:
+      - "3000:3000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      - DB_HOST=mysql
+      - DB_USER=mozin
+      - DB_PASSWORD=mozin123
+      - DB_NAME=mozin_questionnaire
+      - JWT_SECRET=mozin_secret_key_2024
+      - PORT=3000
+    volumes:
+      - server_uploads:/app/uploads
+
+  client:
+    build: ./client
+    container_name: mozin-client
+    restart: always
+    ports:
+      - "80:80" # 将容器内的 Nginx 80 端口映射到宿主机的 80 端口
+    depends_on:
+      - server
+
+volumes:
+  mysql_data:
+  server_uploads:

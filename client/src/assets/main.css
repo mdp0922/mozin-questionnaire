@@ -1,0 +1,160 @@
+/* Mozin问卷系统 - 简洁蓝色主题 */
+
+:root {
+  --primary: #0066ff;
+  --primary-hover: #0052cc;
+  --primary-light: rgba(0, 102, 255, 0.1);
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --text: #171a1d;
+  --text-secondary: #5e6c84;
+  --border: #e2e5ed;
+  --radius: 4px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* 侧边栏 */
+.sidebar {
+  background: var(--card);
+  border-right: 1px solid var(--border);
+}
+
+.menu-item {
+  padding: 12px 20px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.menu-item:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.menu-item.active {
+  background: var(--primary-light);
+  color: var(--primary);
+  border-left: 3px solid var(--primary);
+}
+
+/* 按钮 */
+.el-button {
+  border-radius: var(--radius) !important;
+  font-weight: 500 !important;
+  transition: all 0.2s !important;
+}
+
+.el-button--primary {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+.el-button--primary:hover {
+  background: var(--primary-hover) !important;
+  border-color: var(--primary-hover) !important;
+}
+
+.el-button--success {
+  background: #00a854 !important;
+  border-color: #00a854 !important;
+}
+
+.el-button--warning {
+  background: #faad14 !important;
+  border-color: #faad14 !important;
+}
+
+.el-button--danger {
+  color: #ff4d4f !important;
+}
+
+.el-button--default {
+  background: #fff !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+
+.el-button--default:hover {
+  background: var(--bg) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+}
+
+/* 输入框 */
+.el-input__wrapper {
+  border-radius: var(--radius) !important;
+}
+
+.el-input__wrapper:focus-within {
+  box-shadow: 0 0 0 2px var(--primary-light) !important;
+}
+
+/* 卡片 */
+.el-card {
+  border-radius: 8px !important;
+  border: 1px solid var(--border) !important;
+}
+
+/* 表格 */
+.el-table th.el-table__cell {
+  background: var(--bg) !important;
+  font-weight: 600;
+}
+
+.el-table tr:hover > td {
+  background: var(--bg) !important;
+}
+
+/* 菜单 */
+.el-menu-item.is-active {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+}
+
+/* Tabs */
+.el-tabs__item.is-active {
+  color: var(--primary) !important;
+}
+
+.el-tabs__active-bar {
+  background: var(--primary) !important;
+}
+
+/* 分页 */
+.el-pager li.is-active {
+  background: var(--primary) !important;
+}
+
+/* 对话框 */
+.el-dialog {
+  border-radius: 8px !important;
+}
+
+/* 覆盖可能导致内容不显示的全局样式 */
+[class*="fixed"] {
+  color: var(--text);
+}
+
+/* 修复 Dialog 组件的内边距，确保不受其他样式干扰 */
+.bg-white.p-6 {
+  padding: 24px !important;
+}
+
+/* 页面切换动画 */
+.page-enter-active, .page-leave-active {
+  transition: opacity 0.2s;
+}
+.page-enter-from, .page-leave-to {
+  opacity: 0;
+}
